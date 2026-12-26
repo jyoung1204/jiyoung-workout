@@ -290,6 +290,37 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
  .app .panel .highlight-toggle{width:30px;height:27px;flex:0 0 27px;font-size:21px;line-height:1}
 }
 
+
+/* Workout order editor — no changes to workout records. */
+.order-edit-trigger{margin-left:auto;color:#b82d64;border-color:#efc6d6;background:#fff4f7}
+.order-editor-overlay{position:fixed;inset:0;z-index:100;background:rgba(53,29,42,.42);display:flex;align-items:center;justify-content:center;padding:10px}
+.order-editor{display:flex;flex-direction:column;width:min(540px,100%);max-height:90vh;max-height:90dvh;min-height:0;background:#fffdfb;border-radius:24px;box-shadow:0 12px 40px #54304435;overflow:hidden}
+.order-editor-head{padding:18px 16px 12px;border-bottom:1px solid #f5e1e9}
+.order-editor-headline{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.order-editor h2{margin:0;color:#34242e;font-size:20px}
+.order-editor p{font-size:12px;color:#8e6778;margin:8px 0 0;line-height:1.5}
+.order-editor button{font-family:inherit;cursor:pointer}
+.order-editor-close{border:0;border-radius:12px;background:#fff0f4;color:#b52d62;padding:10px 13px;font-size:13px;font-weight:700}
+.order-editor-list{overflow:auto;overscroll-behavior:contain;padding:4px 12px 10px;min-height:0;touch-action:pan-y}
+.order-item{display:flex;align-items:center;gap:8px;padding:8px 3px;border-bottom:1px solid #f4e5eb;min-height:66px;background:#fffdfb}
+.order-item.exercise-highlighted{background:#fffbea}
+.order-item .num{flex:0 0 24px;width:24px;height:24px;font-size:11px}
+.order-item .exart{width:48px!important;height:46px!important;min-width:48px!important;flex:0 0 48px!important;margin:0;border-radius:8px}
+.order-item .pose-frame{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;container-type:size;background:#fff}
+.order-item-name{flex:1;min-width:0;font-size:13px;line-height:1.3;font-weight:800;overflow-wrap:anywhere}
+.order-item-name small{display:block;color:#947989;font-size:10px;font-weight:500;margin-top:3px}
+.order-item-arrows{display:flex;flex-direction:column;gap:3px}
+.order-item-arrows button{border:1px solid #f3d7e2;border-radius:7px;background:#fff7fa;color:#b82d64;width:28px;height:26px;font-weight:900;font-size:15px;line-height:1}
+.order-item-arrows button:disabled{opacity:.25;cursor:default}
+.order-grip{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab!important;border:0;border-radius:10px;background:#fff0f4;color:#b6577c;font-size:24px;width:40px;height:44px;flex:0 0 40px;display:grid;place-items:center}
+.order-item.dragging{opacity:.8;background:#ffe1ed;outline:2px solid #ef75a3;outline-offset:-2px;border-radius:10px}
+.order-item.dragging .order-grip{cursor:grabbing!important}
+.order-editor-footer{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:12px 16px 16px;border-top:1px solid #f5e1e9;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+.order-default{border:0;background:none;color:#936579;font-size:12px;padding:12px 0;text-decoration:underline}
+.order-save{border:0;background:#ef4b86;color:white;font-weight:800;border-radius:16px;padding:12px 24px;font-size:14px}
+.order-editor button:focus-visible{outline:2px solid #d52d6d;outline-offset:2px}
+@media(max-width:480px){.order-editor-overlay{align-items:flex-end;padding:0}.order-editor{max-height:94vh;max-height:94dvh;border-radius:24px 24px 0 0}.order-item{gap:6px}.order-item-name{font-size:12px}.order-item .exart{width:44px!important;flex-basis:44px!important;min-width:44px!important}}
+
 </style></head><body><div class="app"><div class="top"><div><div class="brand">왕빵궁둥이 <span style="display:inline-flex;width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,#ffb1c8,#ff5d8f);color:white;align-items:center;justify-content:center;font-size:19px;vertical-align:middle">♥</span></div><div class="cons">CONSISTENCY</div></div><div id="date" class="date"></div></div><div class="motto">Small wins, every single day.</div><section id="workoutDatePanel" class="panel workout-date"><label for="workoutDate"><b>Workout date</b><input id="workoutDate" type="date"></label><div class="muted">지난 날짜를 선택해도 운동 기록을 저장할 수 있어요.</div></section><div class="cats"><button class="pill cat" data-cat="ALL">ALL</button><button class="pill cat" data-cat="Upper">Upper</button><button class="pill cat on" data-cat="Lower">Lower</button><button class="pill cat" data-cat="Core">Core</button></div><div id="routineTabs" class="routines"></div><main id="main"></main></div><div class="bottom"><button type="button" class="nav on" data-page="home"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10 12 3l8.5 7v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="M9 21v-8h6v8"/></svg></b>Home</button><button type="button" class="nav" data-page="calendar"><b><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4M16.5 3v4M3 10h18"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg></b>Calendar</button><button type="button" class="nav" data-page="moves"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 5 14h6l-1 7 9-11h-6l1-7z"/></svg></b>Daily Moves</button><button type="button" class="nav" data-page="progress"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20v-5M8 20v-8M13 20v-6M18 20V9M3 10l5-5 5 3 8-7"/></svg></b>Progress</button></div><script src="./single-pose-art-20261222.js"></script><script>
 var routines={"Dumbbell Lower A":[["🍑","Hip Thrust",4,"10-12"],["🦵","Leg Press",4,"10-12"],["🏋️‍♀️","V-Squat",4,"10-12"],["🦵","Bulgarian Split Squat",3,"10 each"],["🏋️","Romanian Deadlift (RDL)",4,"10-12"],["⚖️","Single-Leg RDL",3,"10 each"],["🪜","Dumbbell Step-Up",3,"10 each"],["🏋️‍♀️","Kettlebell Wide Squat",4,"10-12"],["🏋️‍♀️","Dumbbell Pause Squat",3,"10-12"],["🦵","Dumbbell Reverse Lunge",3,"10 each"]],"Dumbbell Lower B":[["🦵","Dumbbell Squat",3,"8-12"],["🦵","Dumbbell Sumo Squat",3,"10-12"],["⚖️","Single-Leg RDL",3,"10 each"],["🍑","Dumbbell Glute Bridge",3,"12-15"],["🦵","Dumbbell Walking Lunge",2,"10 each"]],"Machine Lower A":[["🍑","Hip Press",3,"10-15"],["🍑","Hip Thrust",3,"10-12"],["🦵","Leg Press",3,"8-12"],["🦵","Leg Curl",3,"10-12"],["🦵","Seated Leg Curl",3,"10-12"],["🍑","Hip Abduction",3,"12-15"],["🍑","Hip Adduction",3,"12-15"],["🍑","Standing Hip Abduction",3,"10-15"],["🍑","Glute Press",3,"10-15"],["🦵","Leg Extension",3,"10-12"],["✦","Hyperextension",3,"10-12"],["✦","Reverse Crunch",3,"15"],["✦","Leg Raise",3,"15"],["✦","Dead Hang",3,"30 sec"]],"Machine Lower B":[["🍑","Monster Glute Machine",3,"10-15"],["🦵","Leg Press",3,"8-12"],["🍑","Hip Adduction",3,"12-15"],["🍑","Standing Hip Abduction",3,"10-15"],["🦵","Seated Leg Curl",3,"10-12"]]};
 routines["Dumbbell Upper A"]=[["♡","Dumbbell Bench Press",3,"8-12"],["♡","One-Arm Dumbbell Row",3,"8-12"],["♡","Dumbbell Shoulder Press",3,"8-12"],["♡","Dumbbell Lateral Raise",3,"12-15"],["♡","Dumbbell Curl",2,"10-12"]];
@@ -741,6 +772,7 @@ function attachExerciseHighlights(){
  if(!header||!thead)return;
  var toolbar=document.createElement("div");toolbar.className="highlight-toolbar";
  toolbar.innerHTML='<button type="button" class="highlight-filter" data-highlight-filter="all">전체</button><button type="button" class="highlight-filter" data-highlight-filter="marked">★ 하이라이트 <span class="hl-count">0</span></button>';
+ var edit=document.createElement("button");edit.type="button";edit.id="exerciseOrderEdit";edit.className="highlight-filter order-edit-trigger";edit.textContent="↕ 순서 편집";edit.onclick=function(){openOrderEditor(edit)};toolbar.appendChild(edit);
  header.insertAdjacentElement("afterend",toolbar);
  var empty=document.createElement("div");empty.className="highlight-empty highlight-hidden";empty.textContent="아직 표시한 운동이 없어요. 전체 목록에서 ☆를 눌러 하이라이트해 보세요.";
  panel.appendChild(empty);
@@ -792,6 +824,100 @@ function attachExerciseHighlights(){
  toolbar.querySelectorAll("[data-highlight-filter]").forEach(function(button){button.onclick=function(){highlightOnly=this.getAttribute("data-highlight-filter")==="marked";refresh()};});
  refresh();
 }
+
+
+var orderStorage="wangExerciseOrderV1",orderDefaults=Object.create(null),orderPrefs={};
+try{var rawOrder=JSON.parse(localStorage.getItem(orderStorage)||"{}");if(rawOrder&&typeof rawOrder==="object"&&!Array.isArray(rawOrder))orderPrefs=rawOrder}catch(e){}
+function initExerciseOrders(){
+ Object.keys(routines).forEach(function(routine){
+  var seen=new Map();
+  orderDefaults[routine]=routines[routine].map(function(ex,i){
+   var group=routine==="ALL"?allGroupsByRow[i]:routine,base=JSON.stringify([group,normalExercise(ex[1])]),count=seen.get(base)||0;
+   seen.set(base,count+1);
+   return {id:JSON.stringify([group,normalExercise(ex[1]),count]),ex:ex,group:group};
+  });
+  applyExerciseOrder(routine,orderPrefs[routine]);
+ });
+}
+function orderedExercises(routine,ids){
+ var remaining=new Map(orderDefaults[routine].map(function(row){return [row.id,row]})),rows=[];
+ if(Array.isArray(ids))ids.forEach(function(id){if(remaining.has(id)){rows.push(remaining.get(id));remaining.delete(id)}});
+ remaining.forEach(function(row){rows.push(row)});
+ return rows;
+}
+function applyExerciseOrder(routine,ids){
+ var rows=orderedExercises(routine,ids);
+ routines[routine]=rows.map(function(row){return row.ex});
+ if(routine==="ALL"){
+  allGroupsByRow=rows.map(function(row){return row.group});
+  allSectionStarts=new Set();
+  allGroupsByRow.forEach(function(group,i){if(i===0||allGroupsByRow[i-1]!==group)allSectionStarts.add(i)});
+ }
+}
+function openOrderEditor(trigger){
+ if(document.querySelector(".order-editor-overlay"))return;
+ var routine=current,rows=orderedExercises(routine,orderPrefs[routine]),overlay=document.createElement("div");
+ overlay.className="order-editor-overlay";
+ overlay.innerHTML='<section class="order-editor" role="dialog" aria-modal="true" aria-labelledby="orderEditorTitle"><header class="order-editor-head"><div class="order-editor-headline"><div><div class="muted">'+safeText(routine)+'</div><h2 id="orderEditorTitle">운동 순서 편집</h2></div><button type="button" class="order-editor-close">취소</button></div><p>오른쪽 ☰를 잡고 위아래로 이동하세요. ▲ ▼ 버튼으로도 변경할 수 있어요.</p></header><div class="order-editor-list"></div><footer class="order-editor-footer"><button type="button" class="order-default">기본 순서 복원</button><button type="button" class="order-save">✓ 완료</button></footer></section>';
+ var list=overlay.querySelector(".order-editor-list"),save=overlay.querySelector(".order-save"),cancel=overlay.querySelector(".order-editor-close"),oldOverflow=document.body.style.overflow,drag=null,frame=0;
+ var nodes=new Map();
+ rows.forEach(function(row){
+  var node=document.createElement("div");node.className="order-item";
+  if(highlightedExercises.has(normalExercise(row.ex[1])))node.classList.add("exercise-highlighted");
+  node.innerHTML='<span class="num"></span>'+exerciseImage(row.ex[1],0)+'<div class="order-item-name">'+safeText(exerciseLabel(row.ex[1]))+(routine==="ALL"?'<small>'+safeText(row.group)+'</small>':'')+'</div><div class="order-item-arrows"><button type="button" data-direction="-1" aria-label="위로 이동">▲</button><button type="button" data-direction="1" aria-label="아래로 이동">▼</button></div><button type="button" class="order-grip" aria-label="'+safeText(exerciseLabel(row.ex[1]))+' 드래그하여 이동" title="끌어서 이동">☰</button>';
+  node.querySelectorAll("[data-note-i]").forEach(function(el){el.removeAttribute("data-note-i");el.removeAttribute("title")});
+  node.querySelectorAll("img").forEach(function(el){el.draggable=false;el.loading="lazy"});
+  node.querySelectorAll("[data-direction]").forEach(function(button){
+   button.setAttribute("aria-label",exerciseLabel(row.ex[1])+(button.dataset.direction==="1"?" 아래로 이동":" 위로 이동"));
+   button.onclick=function(){var i=rows.indexOf(row),j=i+Number(button.dataset.direction);if(j>=0&&j<rows.length){move(i,j);nodes.get(row.id).scrollIntoView({block:"nearest"});var focus=nodes.get(row.id).querySelector('[data-direction="'+button.dataset.direction+'"]');if(focus.disabled)focus=nodes.get(row.id).querySelector(".order-grip");focus.focus({preventScroll:true})}};
+  });
+  var grip=node.querySelector(".order-grip");
+  grip.addEventListener("pointerdown",function(e){if(drag||e.button!==0)return;e.preventDefault();drag={row:row,node:node,grip:grip,pointer:e.pointerId,y:e.clientY};node.classList.add("dragging");grip.setPointerCapture(e.pointerId);frame=requestAnimationFrame(dragLoop)});
+  grip.addEventListener("pointermove",function(e){if(drag&&drag.pointer===e.pointerId){drag.y=e.clientY;dragAt(e.clientY)}});
+  grip.addEventListener("pointerup",function(e){if(drag&&drag.pointer===e.pointerId)stopDrag()});
+  grip.addEventListener("pointercancel",stopDrag);grip.addEventListener("lostpointercapture",stopDrag);
+  nodes.set(row.id,node);list.appendChild(node);
+ });
+ function refreshNumbers(){rows.forEach(function(row,i){var node=nodes.get(row.id);node.querySelector(".num").textContent=i+1;node.querySelector('[data-direction="-1"]').disabled=i===0;node.querySelector('[data-direction="1"]').disabled=i===rows.length-1})}
+ function move(from,to){
+  if(from===to)return;var row=rows.splice(from,1)[0];rows.splice(to,0,row);
+  var node=nodes.get(row.id),target=nodes.get(rows[to+1]&&rows[to+1].id);
+  // Keep the captured drag node attached: move crossed siblings around it instead.
+  if(drag&&drag.row===row){
+   if(from<to){for(var j=from;j<to;j++)list.insertBefore(nodes.get(rows[j].id),node)}
+   else{for(var j=from;j>to;j--)list.insertBefore(nodes.get(rows[j].id),node.nextElementSibling)}
+  }else list.insertBefore(node,target||null);
+  refreshNumbers();
+ }
+ function dragAt(y){
+  if(!drag)return;var bounds=list.getBoundingClientRect(),i=rows.indexOf(drag.row),j=i;
+  if(y<bounds.top||y>bounds.bottom)return;
+  for(var k=0;k<rows.length;k++){
+   if(k===i)continue;
+   var rect=nodes.get(rows[k].id).getBoundingClientRect(),mid=(rect.top+rect.bottom)/2;
+   if(k<i&&y<mid){j=k;break}
+   if(k>i&&y>mid)j=k;
+  }
+  move(i,j);
+ }
+ function dragLoop(){
+  if(!drag)return;var rect=list.getBoundingClientRect(),y=drag.y,edge=48,amount=y<rect.top+edge?-Math.min(18,(rect.top+edge-y)*.32):y>rect.bottom-edge?Math.min(18,(y-rect.bottom+edge)*.32):0;
+  if(amount){list.scrollTop+=amount;dragAt(Math.max(rect.top+1,Math.min(rect.bottom-1,y)))}
+  frame=requestAnimationFrame(dragLoop);
+ }
+ function stopDrag(){if(!drag)return;var prev=drag;drag=null;cancelAnimationFrame(frame);prev.node.classList.remove("dragging");if(prev.grip.hasPointerCapture(prev.pointer))prev.grip.releasePointerCapture(prev.pointer)}
+ function close(){stopDrag();document.removeEventListener("keydown",onKey);document.body.style.overflow=oldOverflow;overlay.remove();trigger.focus({preventScroll:true})}
+ function onKey(e){if(e.key==="Escape"){e.preventDefault();close()}else if(e.key==="Tab"){var buttons=Array.from(overlay.querySelectorAll("button:not(:disabled)")),first=buttons[0],last=buttons[buttons.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}}
+ cancel.onclick=close;
+ overlay.querySelector(".order-default").onclick=function(){stopDrag();rows=orderDefaults[routine].slice();rows.forEach(function(row){list.appendChild(nodes.get(row.id))});refreshNumbers();list.scrollTop=0};
+ save.onclick=function(){
+  stopDrag();var ids=rows.map(function(row){return row.id}),next=Object.assign({},orderPrefs);next[routine]=ids;
+  try{localStorage.setItem(orderStorage,JSON.stringify(next))}catch(e){alert("순서를 저장하지 못했어요. 브라우저 저장 공간을 확인해 주세요.");return}
+  orderPrefs=next;applyExerciseOrder(routine,ids);close();home();document.getElementById("exerciseOrderEdit").focus({preventScroll:true});
+ };
+ refreshNumbers();document.body.appendChild(overlay);document.body.style.overflow="hidden";document.addEventListener("keydown",onKey);cancel.focus();
+}
+initExerciseOrders();
 
 boot();
 </script></body></html>
